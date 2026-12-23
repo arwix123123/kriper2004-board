@@ -24,6 +24,7 @@ button{cursor:pointer}
 #find input{flex:1;min-width:0;height:40px;background:#1b1713;border:1px solid var(--line);border-radius:8px;padding:0 13px;font-size:16px}
 #find input::placeholder{color:#8f877a}
 #cnt{font-family:var(--mono);font-size:13px;color:var(--dim);white-space:nowrap}
+#kmap{display:flex;align-items:center;height:40px;padding:0 13px;background:#1b1713;border:1px solid var(--line);border-radius:8px;white-space:nowrap;color:inherit;text-decoration:none}#kmap:hover{border-color:var(--acc,#f2c14e)}
 #ft{display:block;height:40px;padding:0 13px;background:#1b1713;border:1px solid var(--line);border-radius:8px;white-space:nowrap}
 #ft.act{border-color:var(--y);color:var(--y)}
 .row2{display:none;flex-wrap:wrap;gap:8px 18px;align-items:center}#top.fo .row2{display:flex}
@@ -184,7 +185,7 @@ body.open #hint{opacity:0}
 @media(max-width:760px){
 :root{--pw:100vw}
 #top{padding:8px 12px}.brand{display:none}#ft{display:block}
-.row1{flex-wrap:wrap;gap:8px}#mode{flex:1;order:1}#mode button{flex:1;padding:0 8px}#ft{order:2}#find{order:3;flex:0 0 100%;margin:0}
+.row1{flex-wrap:wrap;gap:8px}#mode{flex:1;order:1}#mode button{flex:1;padding:0 8px}#ft{order:2}#kmap{order:2}#find{order:3;flex:0 0 100%;margin:0}
 body.m-board #pan{top:auto;height:64vh;height:64dvh}
 body.m-board #hint{display:none}
 .row2{display:none;gap:8px}#top.fo .row2{display:flex}
@@ -206,7 +207,7 @@ body.open{overflow:hidden}}
 <header id="top"><div class="in">
 <div class="row1"><a class="brand" href="#board">ДЕЛО <i>КРИПЕР2004</i> «0 0»</a>
 <div id="mode" role="group" aria-label="Вид"><button type="button" id="mb" aria-pressed="false">Доска</button><button type="button" id="ml" aria-pressed="false">Список</button></div>
-<div id="find"><input id="s" type="search" placeholder="Поиск: 3:17, куб, штаб…" aria-label="Поиск по уликам" autocomplete="off"><span id="cnt" role="status"></span></div><button type="button" id="ft" aria-expanded="false">Фильтры</button></div>
+<div id="find"><input id="s" type="search" placeholder="Поиск: 3:17, куб, штаб…" aria-label="Поиск по уликам" autocomplete="off"><span id="cnt" role="status"></span></div><button type="button" id="ft" aria-expanded="false">Фильтры</button><a id="kmap" href="karta/">Карта штаба</a></div>
 <div class="row2"><div class="g" id="fil" role="group" aria-label="Статус"><b>Статус</b></div>
 <div class="g ord"><b>Порядок</b><select id="sort" aria-label="Порядок карточек"><option value="story">по сюжету</option><option value="open">сначала не разгаданные</option><option value="links">сначала самые связанные</option></select><button type="button" id="reset" hidden>Сбросить</button></div><div class="g full" id="figs" role="group" aria-label="Каналы"><b>Каналы</b></div><div class="g full" id="places" role="group" aria-label="Эфиры и места"><b>Места</b></div></div>
 </div></header>
