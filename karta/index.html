@@ -62,7 +62,7 @@ footer{color:var(--dim);font-size:12px;padding:0 20px 30px;max-width:1180px;marg
 <div class="intro"><b>Разрез здания: слева шахта лифта 04, справа этажи сверху вниз.</b> Нажми на комнату или остановку, чтобы увидеть кадр из эфира. Как комнаты стоят на самом деле, эфир не показывает, поэтому часть связей это догадки. Одна и та же табличка у лифта встречалась на разных этажах.
 <div class="key"><span class="ln"><i></i>проход виден по кадру</span><span class="ln"><i class="g"></i>догадка</span><span><em>лифт 1</em> на этом этаже у лифта такая табличка</span></div></div>
 <main><div id="shaft" aria-hidden="true"><div id="cab"><small>лифт</small><div id="led">04</div></div></div><div id="lvs"></div><p id="none" class="hide">Такого на схеме нет.</p></main>
-<footer>Собрано 24.12.2026 01:44 · кадры из записей эфира, только обрезаны и уменьшены · остановок лифта: 91, камер: 20</footer>
+<footer>Собрано 24.12.2026 01:45 · кадры из записей эфира, только обрезаны и уменьшены · остановок лифта: 91, камер: 20</footer>
 <div id="view" role="dialog" aria-label="Кадр"><button class="x" aria-label="Закрыть">×</button><button class="p" aria-label="Назад">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="n" aria-label="Вперёд">›</button></div>
 <script>
 "use strict";
@@ -83,12 +83,12 @@ SEC.forEach(s=>{const lv=L.levels.find(l=>l.id==s.lv),d=el("section","lv");d.app
  const rooms=L.rooms.filter(r=>s.lv&&r.level==s.lv&&r.id!="lift04");
  if(rooms.length){const g=el("div","plan"),x1=Math.max(...rooms.map(r=>r.gx+(r.w||1))),x0=Math.min(...rooms.map(r=>r.gx)),z0=Math.min(...rooms.map(r=>r.gz));g.style.gridTemplateColumns=`repeat(${x1-x0},minmax(0,1fr))`;
   const at={};rooms.sort((a,b)=>a.gz-b.gz||b.gx-a.gx).forEach(r=>{const c=camBy[r.id]||{},w=r.w||1,b=el("button","room");b.style.gridColumn=`${x1-r.gx-w+1}/span ${w}`;b.style.gridRow=`${r.gz-z0+1}/span ${r.d||1}`;if((r.d||1)>1)b.style.height="100%";
-   const im=el("img");im.src=c.th||c.img;im.alt="";im.loading="lazy";const t=el("span");t.append(el("b","",c.cam||r.cam),c.label||({cam04:"КОРИДОР",cam00:"КАБИНЕТ",cam00b:"КАБИНЕТ, другой ракурс"})[r.id]||"");b.append(im,t);if(LIFT[r.id])b.append(el("em","","лифт "+LIFT[r.id]));
+   const im=el("img");im.src=c.th||c.img;im.alt="";const t=el("span");t.append(el("b","",c.cam||r.cam),c.label||({cam04:"КОРИДОР",cam00:"КАБИНЕТ",cam00b:"КАБИНЕТ, другой ракурс"})[r.id]||"");b.append(im,t);if(LIFT[r.id])b.append(el("em","","лифт "+LIFT[r.id]));
    const ls=L.links.filter(k=>k.a==r.id||k.b==r.id).map(k=>cname(k.a==r.id?k.b:k.a)+" ("+k.sure+"): "+k.why);
    reg(b,{img:c.img,t:cname(r.id),p:[c.room,c.special],d:ls,led:LIFT[r.id],find:norm(cname(r.id)+" "+(c.room||"")+" "+t.textContent)});at[r.id]=b;g.append(b)});
   const sv=document.createElementNS(NS,"svg");g.prepend(sv);plans.push({g,sv,at,links:L.links.filter(k=>at[k.a]&&at[k.b])});d.append(g)}
  const fs=FL.filter(f=>{const n=num(f);return n<=s.a&&n>=s.b}).sort((a,b)=>num(b)-num(a));
- if(fs.length){d.append(el("div","st","остановки лифта: "+fs.length));const g=el("div","fls");fs.forEach(f=>{const p=f.status=="пролёт",b=el("button","fl"+(p?" pass":""));if(f.img){const i=el("img");i.src=f.th||f.img;i.alt="";i.loading="lazy";b.append(i)}
+ if(fs.length){d.append(el("div","st","остановки лифта: "+fs.length));const g=el("div","fls");fs.forEach(f=>{const p=f.status=="пролёт",b=el("button","fl"+(p?" pass":""));if(f.img){const i=el("img");i.src=f.th||f.img;i.alt="";b.append(i)}
   const t=el("span");t.append(el("b","",f.floor),f.sign||(p?"проехал мимо":"табличка не читается"));b.append(t);reg(b,{img:f.img,t:"Этаж "+f.floor+(f.sign?" · "+f.sign:""),p:[f.note],d:f.seen?["видели: "+f.seen.replace(" (по имени файла)","")]:[],led:f.floor,find:norm(f.floor+" "+(f.sign||""))});g.append(b)});d.append(g)}
  $("#lvs").append(d);secs.push(d)});
 /* проходы между комнатами одного этажа: видны в просветах */
