@@ -13,7 +13,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--y);outline-offset:2px}
-.st-solved{--k:var(--solved)}.st-part{--k:var(--part)}.st-open{--k:var(--open)}.st-fake{--k:var(--fake)}
+/*STRIKE_FAKE*/.bc.st-fake,.card.st-fake{opacity:.62;filter:grayscale(.55)}.bc.st-fake .t,.card.st-fake .t,.bc.st-fake .c,.card.st-fake .c{text-decoration:line-through;text-decoration-color:#e8352e;text-decoration-thickness:2px}.bc.st-fake::after,.card.st-fake::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(to top right,transparent calc(50% - 4px),rgba(232,53,46,.95) calc(50% - 4px),rgba(232,53,46,.95) calc(50% + 4px),transparent calc(50% + 4px)),linear-gradient(to bottom right,transparent calc(50% - 4px),rgba(232,53,46,.95) calc(50% - 4px),rgba(232,53,46,.95) calc(50% + 4px),transparent calc(50% + 4px))}.bc.st-fake:hover,.card.st-fake:hover{opacity:1;filter:none}.st-solved{--k:var(--solved)}.st-part{--k:var(--part)}.st-open{--k:var(--open)}.st-fake{--k:var(--fake)}
 /* шапка */
 #top{position:sticky;top:0;z-index:20;background:#100d0af2;border-bottom:1px solid var(--line);padding:10px 20px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 #top .in{max-width:1500px;margin:0 auto;display:flex;flex-direction:column;gap:9px}
